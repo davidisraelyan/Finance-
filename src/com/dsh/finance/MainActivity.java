@@ -8,9 +8,14 @@ import android.graphics.PorterDuff;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -23,7 +28,7 @@ import java.util.List;
 public class MainActivity extends Activity {
 
     private static final int REQ_ADD = 100;
-    private static final String[] TAB_KEYS = {"ops", "stats", "add", "settings"};
+    private static final String[] TAB_KEYS = {"ops", "stats", "settings"};
 
     private Db db;
     private LinearLayout nav;
@@ -43,6 +48,11 @@ public class MainActivity extends Activity {
     private TextView opsCount;
     private TextView listEmpty;
     private LinearLayout list;
+
+    private View fab;
+    private View searchBar;
+    private EditText searchInput;
+    private String query = "";
 
     private final List<Operation> ops = new ArrayList<>();
 
@@ -110,43 +120,27 @@ public class MainActivity extends Activity {
         int[] icons = {
                 R.drawable.ic_nav_ops,
                 R.drawable.ic_nav_stats,
-                R.drawable.ic_plus,
                 R.drawable.ic_nav_settings
         };
         int[] labels = {
                 R.string.tab_ops,
                 R.string.tab_stats,
-                R.string.tab_add,
                 R.string.tab_settings
         };
-        float d = getResources().getDisplayMetrics().density;
         LayoutInflater inflater = LayoutInflater.from(this);
         nav.removeAllViews();
         for (int i = 0; i < TAB_KEYS.length; i++) {
             final String key = TAB_KEYS[i];
             View item = inflater.inflate(R.layout.item_nav, nav, false);
-            LinearLayout.LayoutParams lp =
-                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            item.setLayoutParams(lp);
+            item.setLayoutParams(new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
             item.setTag(key);
 
             ImageView icon = item.findViewById(R.id.nav_icon);
             TextView label = item.findViewById(R.id.nav_label);
             icon.setImageResource(icons[i]);
             label.setText(labels[i]);
-            if ("add".equals(key)) {
-                icon.setBackgroundResource(R.drawable.bg_nav_add);
-                int p = (int) (5 * d);
-                icon.setPadding(p, p, p, p);
-                icon.setColorFilter(getColor(R.color.on_accent), PorterDuff.Mode.SRC_IN);
-            }
-            item.setOnClickListener(v -> {
-                if ("add".equals(key)) {
-                    startActivityForResult(new Intent(this, AddActivity.class), REQ_ADD);
-                } else {
-                    showTab(key);
-                }
-            });
+            item.setOnClickListener(v -> showTab(key));
             nav.addView(item);
         }
     }
@@ -157,12 +151,23 @@ public class MainActivity extends Activity {
             View item = nav.getChildAt(i);
             boolean on = key.equals(item.getTag());
             item.setSelected(on);
-            if ("add".equals(item.getTag())) continue;
-            int color = getColor(on ? R.color.accent : R.color.text_secondary);
+            int color = ThemeX.color(this,
+                    on ? R.attr.m3_primary : R.attr.m3_on_surface_variant, 0xFF4C6FFF);
             ImageView icon = item.findViewById(R.id.nav_icon);
             TextView label = item.findViewById(R.id.nav_label);
             icon.setColorFilter(color, PorterDuff.Mode.SRC_IN);
             label.setTextColor(color);
+            // индикатор под иконкой: растёт из центра, как в BottomNavigationView
+            View pill = item.findViewById(R.id.nav_indicator);
+            pill.setBackgroundColor(ThemeX.color(this, R.attr.m3_primary, 0xFF4C6FFF));
+            pill.animate().cancel();
+            if (on) {
+                pill.setAlpha(1f);
+                pill.animate().scaleX(1f).setDuration(180).start();
+            } else {
+                pill.setAlpha(0f);
+                pill.setScaleX(0.2f);
+            }
         }
         opsView.setVisibility("ops".equals(key) ? View.VISIBLE : View.GONE);
         statsView.setVisibility("stats".equals(key) ? View.VISIBLE : View.GONE);
@@ -183,14 +188,60 @@ public class MainActivity extends Activity {
         opsCount = opsView.findViewById(R.id.ops_count);
         listEmpty = opsView.findViewById(R.id.list_empty);
         list = opsView.findViewById(R.id.list);
+        fab = opsView.findViewById(R.id.fab);
+        searchBar = opsView.findViewById(R.id.search_bar);
+        searchInput = opsView.findViewById(R.id.search_input);
+        bindSearch();
+        fab.setOnClickListener(v ->
+                startActivityForResult(new Intent(this, AddActivity.class), REQ_ADD));
+    }
+
+    private void bindSearch() {
+        opsView.findViewById(R.id.search_button).setOnClickListener(v -> toggleSearch(true));
+        opsView.findViewById(R.id.search_close).setOnClickListener(v -> toggleSearch(false));
+        searchInput.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void afterTextChanged(Editable s) {
+                query = s.toString().trim();
+                reloadOps();
+            }
+        });
+    }
+
+    private void toggleSearch(boolean open) {
+        searchBar.setVisibility(open ? View.VISIBLE : View.GONE);
+        opsView.findViewById(R.id.search_button)
+                .setVisibility(open ? View.GONE : View.VISIBLE);
+        if (open) {
+            searchInput.requestFocus();
+            getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            InputMethodManager imm =
+                    (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            imm.showSoftInput(searchInput, InputMethodManager.SHOW_IMPLICIT);
+        } else {
+            searchInput.setText("");
+            searchInput.clearFocus();
+            InputMethodManager imm =
+                    (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            imm.hideSoftInputFromWindow(searchInput.getWindowToken(), 0);
+        }
+    }
+
+    /** Операция проходит фильтр поиска по категории и заметке. */
+    private boolean matches(Operation o) {
+        if (query.isEmpty()) return true;
+        String q = query.toLowerCase();
+        if (o.category != null && o.category.toLowerCase().contains(q)) return true;
+        return o.note != null && o.note.toLowerCase().contains(q);
     }
 
     private void reloadOps() {
         ops.clear();
         ops.addAll(db.all());
         monthView.setText(Money.month(System.currentTimeMillis()));
-        opsCount.setText(getString(R.string.ops_count, ops.size()));
 
+        // Суммы всегда считаются по всем операциям месяца, а поиск фильтрует только список
         long income = 0, expense = 0;
         for (Operation o : ops) {
             if (o.income) income += o.amount;
@@ -200,11 +251,22 @@ public class MainActivity extends Activity {
         incomeView.setText("+" + Money.rub(income));
         expenseView.setText("\u2212" + Money.rub(expense));
 
+        List<Operation> shown = new ArrayList<>();
+        for (Operation o : ops) {
+            if (matches(o)) shown.add(o);
+        }
+        opsCount.setText(getString(R.string.ops_count, shown.size()));
+
         list.removeAllViews();
-        listEmpty.setVisibility(ops.isEmpty() ? View.VISIBLE : View.GONE);
+        if (shown.isEmpty()) {
+            listEmpty.setText(query.isEmpty() ? R.string.no_ops : R.string.search_empty);
+            listEmpty.setVisibility(View.VISIBLE);
+        } else {
+            listEmpty.setVisibility(View.GONE);
+        }
 
         String lastDay = null;
-        for (Operation o : ops) {
+        for (Operation o : shown) {
             String day = Money.dayLabel(o.date);
             if (!day.equals(lastDay)) {
                 list.addView(dayHeader(day, dayNet(day)));
@@ -246,7 +308,8 @@ public class MainActivity extends Activity {
         sub.setText(o.note == null || o.note.isEmpty()
                 ? getString(R.string.no_comment) : o.note);
         sum.setText(Money.signed(o.amount, o.income));
-        sum.setTextColor(getColor(o.income ? R.color.income : R.color.expense));
+        sum.setTextColor(ThemeX.color(this, o.income ? R.attr.fin_income : R.attr.fin_expense,
+                o.income ? 0xFF17B26A : 0xFFF04438));
 
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);

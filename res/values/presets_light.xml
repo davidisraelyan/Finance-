@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Пресет 1/3: Light Material You (по умолчанию). Светлая база; при включённом
+      динамическом цвете и API 31+ роль m3_* подменяется в ThemeX.DynamicRuntime.
+    -->
+    <color name="light_primary">#4C6FFF</color>
+    <color name="light_on_primary">#FFFFFF</color>
+    <color name="light_primary_pressed">#3A54D6</color>
+    <color name="light_primary_container">#EDF0FF</color>
+    <color name="light_on_primary_container">#1B2559</color>
+
+    <color name="light_secondary">#5A6478</color>
+    <color name="light_on_secondary">#FFFFFF</color>
+    <color name="light_secondary_container">#E4E8F3</color>
+    <color name="light_tertiary">#7C5CFF</color>
+
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_surface_container">#F4F5F9</color>
+    <color name="light_surface_container_high">#ECEFF6</color>
+    <color name="light_on_surface">#14161C</color>
+    <color name="light_on_surface_variant">#7C8394</color>
+    <color name="light_outline">#E6E9F2</color>
+    <color name="light_outline_variant">#D8DDEA</color>
+    <color name="light_scrim">#14161C</color>
+    <color name="light_state_layer">#4C6FFF</color>
+
+    <color name="light_income">#17B26A</color>
+    <color name="light_income_container">#E4F7ED</color>
+    <color name="light_expense">#F04438</color>
+    <color name="light_expense_container">#FDE9E7</color>
+
+    <color name="light_balance_start">#5B7CFF</color>
+    <color name="light_balance_end">#3A54D6</color>
+
+    <color name="light_chart_track">#EEF1F7</color>
+    <color name="light_nav_bg">#FFFFFF</color>
+    <color name="light_row_pressed">#F0F3FA</color>
+    <color name="light_seg_track">#ECEEF5</color>
+    <color name="light_seg_selected">#FFFFFF</color>
+</resources>

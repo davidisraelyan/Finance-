@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Пресет 3/3: Emerald &amp; Slate (тёмный). Изумрудный акцент на грифельно-синей базе. -->
+    <color name="emerald_primary">#3DDC97</color>
+    <color name="emerald_on_primary">#06281C</color>
+    <color name="emerald_primary_pressed">#2FB980</color>
+    <color name="emerald_primary_container">#123526</color>
+    <color name="emerald_on_primary_container">#B8F5D8</color>
+
+    <color name="emerald_secondary">#8FA3B5</color>
+    <color name="emerald_on_secondary">#0A1218</color>
+    <color name="emerald_secondary_container">#232F3B</color>
+    <color name="emerald_tertiary">#5ED0C8</color>
+
+    <color name="emerald_surface">#1A2027</color>
+    <color name="emerald_surface_container">#12171C</color>
+    <color name="emerald_surface_container_high">#222A33</color>
+    <color name="emerald_on_surface">#E8EDF1</color>
+    <color name="emerald_on_surface_variant">#93A2AE</color>
+    <color name="emerald_outline">#33404B</color>
+    <color name="emerald_outline_variant">#28323B</color>
+    <color name="emerald_scrim">#05080A</color>
+    <color name="emerald_state_layer">#3DDC97</color>
+
+    <color name="emerald_income">#6FDC8C</color>
+    <color name="emerald_income_container">#14351F</color>
+    <color name="emerald_expense">#FF8A7A</color>
+    <color name="emerald_expense_container">#3D211D</color>
+
+    <color name="emerald_balance_start">#1E7C5A</color>
+    <color name="emerald_balance_end">#0B2019</color>
+
+    <color name="emerald_chart_track">#242C33</color>
+    <color name="emerald_nav_bg">#161C22</color>
+    <color name="emerald_row_pressed">#242C33</color>
+    <color name="emerald_seg_track">#1D242B</color>
+    <color name="emerald_seg_selected">#2F3A44</color>
+</resources>

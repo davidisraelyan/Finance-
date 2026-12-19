@@ -8,6 +8,15 @@
     android:gravity="center"
     android:orientation="vertical">
 
+    <!-- Индикатор-пилюля под иконкой: показывается только у активной вкладки -->
+    <View
+        android:id="@+id/nav_indicator"
+        android:layout_width="30dp"
+        android:layout_height="3dp"
+        android:layout_marginBottom="6dp"
+        android:alpha="0"
+        android:scaleX="0.2" />
+
     <ImageView
         android:id="@+id/nav_icon"
         android:layout_width="24dp"

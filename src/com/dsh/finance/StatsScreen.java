@@ -2,6 +2,8 @@ package com.dsh.finance;
 
 import android.app.Activity;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
+
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -19,7 +21,8 @@ public final class StatsScreen {
     private final Db db;
 
     private final DonutChart chart;
-    private final View chartRow;
+    private final View content;
+    private final View periodSegment;
     private final TextView chartEmpty;
     private final LinearLayout legend;
     private final LinearLayout breakdown;
@@ -37,7 +40,8 @@ public final class StatsScreen {
         this.a = a;
         this.db = db;
         chart = root.findViewById(R.id.chart);
-        chartRow = root.findViewById(R.id.chart_row);
+        content = root.findViewById(R.id.stats_content);
+        periodSegment = root.findViewById(R.id.period_segment);
         chartEmpty = root.findViewById(R.id.chart_empty);
         legend = root.findViewById(R.id.legend);
         breakdown = root.findViewById(R.id.breakdown);
@@ -48,6 +52,14 @@ public final class StatsScreen {
         totalExpense = root.findViewById(R.id.total_expense);
         totalBalance = root.findViewById(R.id.total_balance);
         avgDay = root.findViewById(R.id.avg_day);
+
+        ((SwipeScrollView) root.findViewById(R.id.stats_scroll)).setSwipeListener(left -> {
+            boolean month = !left;
+            if (month != monthOnly) {
+                monthOnly = month;
+                reload();
+            }
+        });
 
         periodMonth.setOnClickListener(v -> {
             monthOnly = true;
@@ -113,7 +125,8 @@ public final class StatsScreen {
         slices.sort((x, y) -> Long.compare(y.value, x.value));
 
         chart.setData(slices, a.getString(R.string.chart_center_label), Money.plain(expense));
-        chartRow.setVisibility(slices.isEmpty() ? View.GONE : View.VISIBLE);
+        chart.setVisibility(slices.isEmpty() ? View.GONE : View.VISIBLE);
+        legend.setVisibility(slices.isEmpty() ? View.GONE : View.VISIBLE);
         chartEmpty.setVisibility(slices.isEmpty() ? View.VISIBLE : View.GONE);
 
         legend.removeAllViews();
@@ -135,7 +148,7 @@ public final class StatsScreen {
             emoji.setText(Categories.find(s.label).emoji);
             name.setText(s.label);
             sum.setText(Money.rub(s.value));
-            sum.setTextColor(a.getColor(R.color.text_primary));
+            sum.setTextColor(ThemeX.color(a, R.attr.m3_on_surface, 0xFF14161C));
             pct.setText(share(s.value, expense) + "%");
             breakdown.addView(row);
         }
@@ -146,8 +159,8 @@ public final class StatsScreen {
     private void stylePeriod() {
         periodMonth.setSelected(monthOnly);
         periodAll.setSelected(!monthOnly);
-        periodMonth.setTextColor(a.getColor(monthOnly ? R.color.accent : R.color.text_secondary));
-        periodAll.setTextColor(a.getColor(monthOnly ? R.color.text_secondary : R.color.accent));
+        periodMonth.setTextColor(ThemeX.color(a, monthOnly ? R.attr.m3_primary : R.attr.m3_on_surface_variant, 0xFF4C6FFF));
+        periodAll.setTextColor(ThemeX.color(a, monthOnly ? R.attr.m3_on_surface_variant : R.attr.m3_primary, 0xFF4C6FFF));
     }
 
     private int share(long value, long total) {
@@ -173,7 +186,7 @@ public final class StatsScreen {
 
         TextView name = new TextView(a);
         name.setText(s.label);
-        name.setTextColor(a.getColor(R.color.text_primary));
+        name.setTextColor(ThemeX.color(a, R.attr.m3_on_surface, 0xFF14161C));
         name.setTextSize(12.5f);
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(0,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -182,7 +195,7 @@ public final class StatsScreen {
 
         TextView pct = new TextView(a);
         pct.setText(share(s.value, total) + "%");
-        pct.setTextColor(a.getColor(R.color.text_secondary));
+        pct.setTextColor(ThemeX.color(a, R.attr.m3_on_surface_variant, 0xFF7C8394));
         pct.setTextSize(12f);
         pct.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         row.addView(pct);

@@ -8,6 +8,7 @@ public final class Prefs {
 
     private static final String FILE = "finance_settings";
     private static final String K_THEME = "theme";
+    private static final String K_DYNAMIC = "dynamic_color";
     private static final String K_WD_URL = "wd_url";
     private static final String K_WD_LOGIN = "wd_login";
     private static final String K_WD_PASS = "wd_pass";
@@ -22,11 +23,29 @@ public final class Prefs {
     }
 
     public static int theme(Context c) {
-        return sp(c).getInt(K_THEME, ThemeX.SYSTEM);
+        return ThemeX.normalize(sp(c).getInt(K_THEME, ThemeX.SYSTEM));
     }
 
     public static void theme(Context c, int value) {
-        sp(c).edit().putInt(K_THEME, value).apply();
+        sp(c).edit().putInt(K_THEME, ThemeX.normalize(value)).apply();
+    }
+
+    /**
+     * Динамический цвет (обои Material You). По умолчанию включён: он влияет только
+     * на светлый пресет, а на API 31+ ниже него приложение просто остаётся на
+     * статичной палитре.
+     */
+    public static boolean dynamicColor(Context c) {
+        return sp(c).getBoolean(K_DYNAMIC, true);
+    }
+
+    public static void dynamicColor(Context c, boolean v) {
+        sp(c).edit().putBoolean(K_DYNAMIC, v).apply();
+    }
+
+    /** Доступен ли динамический цвет и включён ли он пользователем. */
+    public static boolean dynamicColorReady(Context c) {
+        return dynamicColor(c);
     }
 
     public static String webdavUrl(Context c) {

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      Пресеты тем (светлая половина). Тёмные варианты: values-night/themes.xml.
+      Выбор — Prefs.theme (ThemeX.SYSTEM | LIGHT_MY | DARK_INDIGO | DARK_EMERALD).
+    -->
+
+    <style name="Theme.Finance" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="m3_primary">@color/light_primary</item>
+        <item name="m3_on_primary">@color/light_on_primary</item>
+        <item name="m3_primary_pressed">@color/light_primary_pressed</item>
+        <item name="m3_primary_container">@color/light_primary_container</item>
+        <item name="m3_on_primary_container">@color/light_on_primary_container</item>
+        <item name="m3_secondary">@color/light_secondary</item>
+        <item name="m3_on_secondary">@color/light_on_secondary</item>
+        <item name="m3_secondary_container">@color/light_secondary_container</item>
+        <item name="m3_tertiary">@color/light_tertiary</item>
+        <item name="m3_surface">@color/light_surface</item>
+        <item name="m3_surface_container">@color/light_surface_container</item>
+        <item name="m3_surface_container_high">@color/light_surface_container_high</item>
+        <item name="m3_on_surface">@color/light_on_surface</item>
+        <item name="m3_on_surface_variant">@color/light_on_surface_variant</item>
+        <item name="m3_outline">@color/light_outline</item>
+        <item name="m3_outline_variant">@color/light_outline_variant</item>
+        <item name="m3_scrim">@color/light_scrim</item>
+        <item name="m3_state_layer">@color/light_state_layer</item>
+        <item name="fin_income">@color/light_income</item>
+        <item name="fin_income_container">@color/light_income_container</item>
+        <item name="fin_expense">@color/light_expense</item>
+        <item name="fin_expense_container">@color/light_expense_container</item>
+        <item name="fin_balance_start">@color/light_balance_start</item>
+        <item name="fin_balance_end">@color/light_balance_end</item>
+        <item name="fin_chart_track">@color/light_chart_track</item>
+        <item name="fin_nav_bg">@color/light_nav_bg</item>
+        <item name="fin_row_pressed">@color/light_row_pressed</item>
+
+        <item name="m3_seg_track">@color/light_seg_track</item>
+
+        <item name="m3_seg_selected">@color/light_seg_selected</item>
+        <item name="android:colorAccent">@color/light_primary</item>
+        <item name="android:colorPrimary">@color/light_primary</item>
+        <item name="android:colorPrimaryDark">@color/light_surface_container</item>
+        <item name="android:windowBackground">@color/light_surface_container</item>
+        <item name="android:statusBarColor">@color/light_surface_container</item>
+        <item name="android:navigationBarColor">@color/light_surface_container</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+    <!-- Светлая половина системной темы: при системной тёмной теме ресурсы берутся из values-night -->
+    <style name="Theme.Finance.System" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="m3_primary">@color/light_primary</item>
+        <item name="m3_on_primary">@color/light_on_primary</item>
+        <item name="m3_primary_pressed">@color/light_primary_pressed</item>
+        <item name="m3_primary_container">@color/light_primary_container</item>
+        <item name="m3_on_primary_container">@color/light_on_primary_container</item>
+        <item name="m3_secondary">@color/light_secondary</item>
+        <item name="m3_on_secondary">@color/light_on_secondary</item>
+        <item name="m3_secondary_container">@color/light_secondary_container</item>
+        <item name="m3_tertiary">@color/light_tertiary</item>
+        <item name="m3_surface">@color/light_surface</item>
+        <item name="m3_surface_container">@color/light_surface_container</item>
+        <item name="m3_surface_container_high">@color/light_surface_container_high</item>
+        <item name="m3_on_surface">@color/light_on_surface</item>
+        <item name="m3_on_surface_variant">@color/light_on_surface_variant</item>
+        <item name="m3_outline">@color/light_outline</item>
+        <item name="m3_outline_variant">@color/light_outline_variant</item>
+        <item name="m3_scrim">@color/light_scrim</item>
+        <item name="m3_state_layer">@color/light_state_layer</item>
+        <item name="fin_income">@color/light_income</item>
+        <item name="fin_income_container">@color/light_income_container</item>
+        <item name="fin_expense">@color/light_expense</item>
+        <item name="fin_expense_container">@color/light_expense_container</item>
+        <item name="fin_balance_start">@color/light_balance_start</item>
+        <item name="fin_balance_end">@color/light_balance_end</item>
+        <item name="fin_chart_track">@color/light_chart_track</item>
+        <item name="fin_nav_bg">@color/light_nav_bg</item>
+        <item name="fin_row_pressed">@color/light_row_pressed</item>
+
+        <item name="m3_seg_track">@color/light_seg_track</item>
+
+        <item name="m3_seg_selected">@color/light_seg_selected</item>
+        <item name="android:colorAccent">@color/light_primary</item>
+        <item name="android:colorPrimary">@color/light_primary</item>
+        <item name="android:colorPrimaryDark">@color/light_surface_container</item>
+        <item name="android:windowBackground">@color/light_surface_container</item>
+        <item name="android:statusBarColor">@color/light_surface_container</item>
+        <item name="android:navigationBarColor">@color/light_surface_container</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+    <!-- Тёмные пресеты заданы явно, поэтому одинаковы в values и values-night -->
+    <style name="Theme.Finance.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="m3_primary">@color/indigo_primary</item>
+        <item name="m3_on_primary">@color/indigo_on_primary</item>
+        <item name="m3_primary_pressed">@color/indigo_primary_pressed</item>
+        <item name="m3_primary_container">@color/indigo_primary_container</item>
+        <item name="m3_on_primary_container">@color/indigo_on_primary_container</item>
+        <item name="m3_secondary">@color/indigo_secondary</item>
+        <item name="m3_on_secondary">@color/indigo_on_secondary</item>
+        <item name="m3_secondary_container">@color/indigo_secondary_container</item>
+        <item name="m3_tertiary">@color/indigo_tertiary</item>
+        <item name="m3_surface">@color/indigo_surface</item>
+        <item name="m3_surface_container">@color/indigo_surface_container</item>
+        <item name="m3_surface_container_high">@color/indigo_surface_container_high</item>
+        <item name="m3_on_surface">@color/indigo_on_surface</item>
+        <item name="m3_on_surface_variant">@color/indigo_on_surface_variant</item>
+        <item name="m3_outline">@color/indigo_outline</item>
+        <item name="m3_outline_variant">@color/indigo_outline_variant</item>
+        <item name="m3_scrim">@color/indigo_scrim</item>
+        <item name="m3_state_layer">@color/indigo_state_layer</item>
+        <item name="fin_income">@color/indigo_income</item>
+        <item name="fin_income_container">@color/indigo_income_container</item>
+        <item name="fin_expense">@color/indigo_expense</item>
+        <item name="fin_expense_container">@color/indigo_expense_container</item>
+        <item name="fin_balance_start">@color/indigo_balance_start</item>
+        <item name="fin_balance_end">@color/indigo_balance_end</item>
+        <item name="fin_chart_track">@color/indigo_chart_track</item>
+        <item name="fin_nav_bg">@color/indigo_nav_bg</item>
+        <item name="fin_row_pressed">@color/indigo_row_pressed</item>
+
+        <item name="m3_seg_track">@color/indigo_seg_track</item>
+
+        <item name="m3_seg_selected">@color/indigo_seg_selected</item>
+        <item name="android:colorAccent">@color/indigo_primary</item>
+        <item name="android:colorPrimary">@color/indigo_primary</item>
+        <item name="android:colorPrimaryDark">@color/indigo_surface_container</item>
+        <item name="android:windowBackground">@color/indigo_surface_container</item>
+        <item name="android:statusBarColor">@color/indigo_surface_container</item>
+        <item name="android:navigationBarColor">@color/indigo_surface_container</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+    <style name="Theme.Finance.Indigo" parent="android:Theme.Material.NoActionBar">
+        <item name="m3_primary">@color/indigo_primary</item>
+        <item name="m3_on_primary">@color/indigo_on_primary</item>
+        <item name="m3_primary_pressed">@color/indigo_primary_pressed</item>
+        <item name="m3_primary_container">@color/indigo_primary_container</item>
+        <item name="m3_on_primary_container">@color/indigo_on_primary_container</item>
+        <item name="m3_secondary">@color/indigo_secondary</item>
+        <item name="m3_on_secondary">@color/indigo_on_secondary</item>
+        <item name="m3_secondary_container">@color/indigo_secondary_container</item>
+        <item name="m3_tertiary">@color/indigo_tertiary</item>
+        <item name="m3_surface">@color/indigo_surface</item>
+        <item name="m3_surface_container">@color/indigo_surface_container</item>
+        <item name="m3_surface_container_high">@color/indigo_surface_container_high</item>
+        <item name="m3_on_surface">@color/indigo_on_surface</item>
+        <item name="m3_on_surface_variant">@color/indigo_on_surface_variant</item>
+        <item name="m3_outline">@color/indigo_outline</item>
+        <item name="m3_outline_variant">@color/indigo_outline_variant</item>
+        <item name="m3_scrim">@color/indigo_scrim</item>
+        <item name="m3_state_layer">@color/indigo_state_layer</item>
+        <item name="fin_income">@color/indigo_income</item>
+        <item name="fin_income_container">@color/indigo_income_container</item>
+        <item name="fin_expense">@color/indigo_expense</item>
+        <item name="fin_expense_container">@color/indigo_expense_container</item>
+        <item name="fin_balance_start">@color/indigo_balance_start</item>
+        <item name="fin_balance_end">@color/indigo_balance_end</item>
+        <item name="fin_chart_track">@color/indigo_chart_track</item>
+        <item name="fin_nav_bg">@color/indigo_nav_bg</item>
+        <item name="fin_row_pressed">@color/indigo_row_pressed</item>
+
+        <item name="m3_seg_track">@color/indigo_seg_track</item>
+
+        <item name="m3_seg_selected">@color/indigo_seg_selected</item>
+        <item name="android:colorAccent">@color/indigo_primary</item>
+        <item name="android:colorPrimary">@color/indigo_primary</item>
+        <item name="android:colorPrimaryDark">@color/indigo_surface_container</item>
+        <item name="android:windowBackground">@color/indigo_surface_container</item>
+        <item name="android:statusBarColor">@color/indigo_surface_container</item>
+        <item name="android:navigationBarColor">@color/indigo_surface_container</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+    <style name="Theme.Finance.Emerald" parent="android:Theme.Material.NoActionBar">
+        <item name="m3_primary">@color/emerald_primary</item>
+        <item name="m3_on_primary">@color/emerald_on_primary</item>
+        <item name="m3_primary_pressed">@color/emerald_primary_pressed</item>
+        <item name="m3_primary_container">@color/emerald_primary_container</item>
+        <item name="m3_on_primary_container">@color/emerald_on_primary_container</item>
+        <item name="m3_secondary">@color/emerald_secondary</item>
+        <item name="m3_on_secondary">@color/emerald_on_secondary</item>
+        <item name="m3_secondary_container">@color/emerald_secondary_container</item>
+        <item name="m3_tertiary">@color/emerald_tertiary</item>
+        <item name="m3_surface">@color/emerald_surface</item>
+        <item name="m3_surface_container">@color/emerald_surface_container</item>
+        <item name="m3_surface_container_high">@color/emerald_surface_container_high</item>
+        <item name="m3_on_surface">@color/emerald_on_surface</item>
+        <item name="m3_on_surface_variant">@color/emerald_on_surface_variant</item>
+        <item name="m3_outline">@color/emerald_outline</item>
+        <item name="m3_outline_variant">@color/emerald_outline_variant</item>
+        <item name="m3_scrim">@color/emerald_scrim</item>
+        <item name="m3_state_layer">@color/emerald_state_layer</item>
+        <item name="fin_income">@color/emerald_income</item>
+        <item name="fin_income_container">@color/emerald_income_container</item>
+        <item name="fin_expense">@color/emerald_expense</item>
+        <item name="fin_expense_container">@color/emerald_expense_container</item>
+        <item name="fin_balance_start">@color/emerald_balance_start</item>
+        <item name="fin_balance_end">@color/emerald_balance_end</item>
+        <item name="fin_chart_track">@color/emerald_chart_track</item>
+        <item name="fin_nav_bg">@color/emerald_nav_bg</item>
+        <item name="fin_row_pressed">@color/emerald_row_pressed</item>
+
+        <item name="m3_seg_track">@color/emerald_seg_track</item>
+
+        <item name="m3_seg_selected">@color/emerald_seg_selected</item>
+        <item name="android:colorAccent">@color/emerald_primary</item>
+        <item name="android:colorPrimary">@color/emerald_primary</item>
+        <item name="android:colorPrimaryDark">@color/emerald_surface_container</item>
+        <item name="android:windowBackground">@color/emerald_surface_container</item>
+        <item name="android:statusBarColor">@color/emerald_surface_container</item>
+        <item name="android:navigationBarColor">@color/emerald_surface_container</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+</resources>

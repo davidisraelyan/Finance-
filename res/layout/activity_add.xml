@@ -2,7 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+                    android:includeFontPadding="false"
+    android:background="?attr/m3_surface_container"
     android:orientation="vertical">
 
     <!-- Шапка -->
@@ -29,12 +30,13 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
             android:text="@string/new_operation"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/m3_on_surface"
             android:textSize="19sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <ScrollView
+    <com.dsh.finance.SwipeScrollView
+        android:id="@+id/add_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -53,6 +55,7 @@
 
             <!-- Тип операции -->
             <LinearLayout
+                android:id="@+id/type_segment"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:background="@drawable/bg_segment_holder"
@@ -63,11 +66,12 @@
                     android:id="@+id/tab_expense"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:includeFontPadding="false"
                     android:layout_weight="1"
                     android:background="@drawable/bg_segment"
                     android:gravity="center"
                     android:text="@string/expense"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/m3_on_surface_variant"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -75,11 +79,12 @@
                     android:id="@+id/tab_income"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:includeFontPadding="false"
                     android:layout_weight="1"
                     android:background="@drawable/bg_segment"
                     android:gravity="center"
                     android:text="@string/income"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/m3_on_surface_variant"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -91,12 +96,12 @@
                 android:layout_marginTop="18dp"
                 android:layout_marginStart="4dp"
                 android:text="@string/amount"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/m3_on_surface_variant"
                 android:textSize="13sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="66dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_input"
                 android:gravity="center_vertical"
@@ -107,15 +112,16 @@
                 <EditText
                     android:id="@+id/amount"
                     android:layout_width="0dp"
-                    android:layout_height="62dp"
+                    android:layout_height="match_parent"
+                    android:includeFontPadding="false"
                     android:layout_weight="1"
                     android:background="@null"
                     android:hint="@string/amount_hint"
                     android:importantForAutofill="no"
                     android:inputType="numberDecimal"
                     android:maxLength="12"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_hint"
+                    android:textColor="?attr/m3_on_surface"
+                    android:textColorHint="?attr/m3_on_surface_variant"
                     android:textSize="28sp"
                     android:textStyle="bold" />
 
@@ -123,7 +129,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="₽"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/m3_on_surface_variant"
                     android:textSize="22sp" />
             </LinearLayout>
 
@@ -134,7 +140,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginStart="4dp"
                 android:text="@string/category"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/m3_on_surface_variant"
                 android:textSize="13sp" />
 
             <GridLayout
@@ -152,7 +158,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginStart="4dp"
                 android:text="@string/date"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/m3_on_surface_variant"
                 android:textSize="13sp" />
 
             <LinearLayout
@@ -171,14 +177,14 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="15sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Изменить"
-                    android:textColor="@color/accent"
+                    android:textColor="?attr/m3_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -190,7 +196,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginStart="4dp"
                 android:text="@string/comment"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/m3_on_surface_variant"
                 android:textSize="13sp" />
 
             <EditText
@@ -206,29 +212,44 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
                 android:singleLine="true"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_hint"
+                android:textColor="?attr/m3_on_surface"
+                android:textColorHint="?attr/m3_on_surface_variant"
                 android:textSize="15sp" />
         </LinearLayout>
-    </ScrollView>
+    </com.dsh.finance.SwipeScrollView>
 
-    <FrameLayout
+    <LinearLayout
+        android:id="@+id/actions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:orientation="horizontal"
         android:paddingStart="18dp"
         android:paddingTop="8dp"
-        android:paddingEnd="18dp"
-        android:paddingBottom="18dp">
+        android:paddingEnd="18dp">
+
+        <TextView
+            android:id="@+id/cancel"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_row"
+            android:gravity="center"
+            android:text="@string/cancel"
+            android:textColor="?attr/m3_on_surface"
+            android:textSize="15sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/save"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="56dp"
+            android:layout_weight="1.6"
             android:background="@drawable/bg_save"
             android:gravity="center"
             android:text="@string/save"
-            android:textColor="#FFFFFF"
+            android:textColor="?attr/m3_on_primary"
             android:textSize="16sp"
             android:textStyle="bold" />
-    </FrameLayout>
+    </LinearLayout>
 </LinearLayout>

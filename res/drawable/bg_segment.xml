@@ -2,7 +2,7 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/seg_selected" />
+            <solid android:color="?attr/m3_seg_selected" />
             <corners android:radius="13dp" />
         </shape>
     </item>

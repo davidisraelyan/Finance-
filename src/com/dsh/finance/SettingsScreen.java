@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
+import android.os.Build;
 import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -40,7 +41,10 @@ public final class SettingsScreen {
 
     private final TextView themeSystemMark;
     private final TextView themeLightMark;
-    private final TextView themeDarkMark;
+    private final TextView themeIndigoMark;
+    private final TextView themeEmeraldMark;
+    private final Switch dynamicSwitch;
+    private final View dynamicRow;
     private final TextView webdavState;
     private final TextView syncStatus;
     private final TextView dbPath;
@@ -61,7 +65,10 @@ public final class SettingsScreen {
 
         themeSystemMark = root.findViewById(R.id.theme_system_mark);
         themeLightMark = root.findViewById(R.id.theme_light_mark);
-        themeDarkMark = root.findViewById(R.id.theme_dark_mark);
+        themeIndigoMark = root.findViewById(R.id.theme_indigo_mark);
+        themeEmeraldMark = root.findViewById(R.id.theme_emerald_mark);
+        dynamicSwitch = root.findViewById(R.id.dynamic_switch);
+        dynamicRow = root.findViewById(R.id.dynamic_row);
         webdavState = root.findViewById(R.id.webdav_state);
         syncStatus = root.findViewById(R.id.sync_status);
         dbPath = root.findViewById(R.id.db_path);
@@ -73,7 +80,13 @@ public final class SettingsScreen {
 
         root.findViewById(R.id.theme_system).setOnClickListener(v -> setTheme(ThemeX.SYSTEM));
         root.findViewById(R.id.theme_light).setOnClickListener(v -> setTheme(ThemeX.LIGHT));
-        root.findViewById(R.id.theme_dark).setOnClickListener(v -> setTheme(ThemeX.DARK));
+        root.findViewById(R.id.theme_indigo).setOnClickListener(v -> setTheme(ThemeX.DARK_INDIGO));
+        root.findViewById(R.id.theme_emerald).setOnClickListener(v -> setTheme(ThemeX.DARK_EMERALD));
+        dynamicSwitch.setOnCheckedChangeListener((b, checked) -> {
+            if (ignoreSwitch) return;
+            Prefs.dynamicColor(a, checked);
+            a.recreate();
+        });
 
         root.findViewById(R.id.webdav_row).setOnClickListener(v -> showWebdavDialog());
         root.findViewById(R.id.webdav_upload).setOnClickListener(v -> uploadToCloud());
@@ -107,7 +120,16 @@ public final class SettingsScreen {
         int mode = Prefs.theme(a);
         themeSystemMark.setText(mode == ThemeX.SYSTEM ? "\u2713" : "");
         themeLightMark.setText(mode == ThemeX.LIGHT ? "\u2713" : "");
-        themeDarkMark.setText(mode == ThemeX.DARK ? "\u2713" : "");
+        themeIndigoMark.setText(mode == ThemeX.DARK_INDIGO ? "\u2713" : "");
+        themeEmeraldMark.setText(mode == ThemeX.DARK_EMERALD ? "\u2713" : "");
+
+        boolean dynAvailable = Build.VERSION.SDK_INT >= 31 && DynamicColors.available();
+        dynamicRow.setVisibility(dynAvailable ? View.VISIBLE : View.GONE);
+        if (dynAvailable) {
+            ignoreSwitch = true;
+            dynamicSwitch.setChecked(Prefs.dynamicColor(a));
+            ignoreSwitch = false;
+        }
 
         WebDav.Cfg cfg = Prefs.webdavCfg(a);
         if (cfg.ready()) {

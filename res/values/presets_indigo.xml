@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Пресет 2/3: Indigo &amp; Navy (тёмный). Глубокий индиго-акцент на фоне цвета ночного неба. -->
+    <color name="indigo_primary">#8FA2FF</color>
+    <color name="indigo_on_primary">#0B1020</color>
+    <color name="indigo_primary_pressed">#7589F0</color>
+    <color name="indigo_primary_container">#1B2450</color>
+    <color name="indigo_on_primary_container">#D6DDFF</color>
+
+    <color name="indigo_secondary">#A3B0D8</color>
+    <color name="indigo_on_secondary">#0E1526</color>
+    <color name="indigo_secondary_container">#232C4A</color>
+    <color name="indigo_tertiary">#7C9CFF</color>
+
+    <color name="indigo_surface">#171A21</color>
+    <color name="indigo_surface_container">#0F1115</color>
+    <color name="indigo_surface_container_high">#1E222B</color>
+    <color name="indigo_on_surface">#ECEFF5</color>
+    <color name="indigo_on_surface_variant">#98A2B3</color>
+    <color name="indigo_outline">#2B3141</color>
+    <color name="indigo_outline_variant">#22273A</color>
+    <color name="indigo_scrim">#05060A</color>
+    <color name="indigo_state_layer">#8FA2FF</color>
+
+    <color name="indigo_income">#2ED07E</color>
+    <color name="indigo_income_container">#123324</color>
+    <color name="indigo_expense">#FF6B60</color>
+    <color name="indigo_expense_container">#3A1D1B</color>
+
+    <color name="indigo_balance_start">#3A4A9E</color>
+    <color name="indigo_balance_end">#0F1329</color>
+
+    <color name="indigo_chart_track">#232833</color>
+    <color name="indigo_nav_bg">#14171E</color>
+    <color name="indigo_row_pressed">#22262F</color>
+    <color name="indigo_seg_track">#1A1E27</color>
+    <color name="indigo_seg_selected">#2E3446</color>
+</resources>

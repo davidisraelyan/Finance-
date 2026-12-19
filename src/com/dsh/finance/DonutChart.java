@@ -52,15 +52,15 @@ public class DonutChart extends View {
         arc.setStrokeCap(Paint.Cap.BUTT);
 
         track.setStyle(Paint.Style.STROKE);
-        track.setColor(c.getColor(R.color.chart_track));
+        track.setColor(ThemeX.role(c, "chart_track"));
 
         centerBig.setTextAlign(Paint.Align.CENTER);
-        centerBig.setColor(c.getColor(R.color.text_primary));
+        centerBig.setColor(ThemeX.role(c, "on_surface"));
         centerBig.setFakeBoldText(true);
         centerBig.setTextSize(22f * d);
 
         centerSmall.setTextAlign(Paint.Align.CENTER);
-        centerSmall.setColor(c.getColor(R.color.text_secondary));
+        centerSmall.setColor(ThemeX.role(c, "on_surface_variant"));
         centerSmall.setTextSize(12f * d);
     }
 

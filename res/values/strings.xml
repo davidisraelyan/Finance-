@@ -33,8 +33,11 @@
     <string name="settings_title">Настройки</string>
     <string name="appearance">Внешний вид</string>
     <string name="theme_system">Как в системе</string>
-    <string name="theme_light">Светлая тема</string>
-    <string name="theme_dark">Тёмная тема</string>
+    <string name="theme_light">Светлая Material You</string>
+    <string name="theme_dark">Индиго и Navy (тёмная)</string>
+    <string name="theme_emerald">Изумруд и грифель (тёмная)</string>
+    <string name="theme_dynamic">Цвета обоев (Material You)</string>
+    <string name="theme_dynamic_hint">Акцент берётся из системной палитры. Доступно на Android 12+.</string>
     <string name="sync_section">Синхронизация</string>
     <string name="webdav">WebDAV-сервер</string>
     <string name="webdav_not_set">Не настроен — нажмите, чтобы указать адрес и логин</string>
@@ -76,6 +79,11 @@
     <string name="merge">Добавить к текущим</string>
     <string name="done">Готово</string>
     <string name="ops_count">Операций: %d</string>
+    <string name="operations">Операции</string>
+    <string name="no_ops">Пока нет операций. Нажмите «+», чтобы добавить первую.</string>
+    <string name="search">Поиск</string>
+    <string name="search_hint">Поиск по категории или заметке</string>
+    <string name="search_empty">Ничего не найдено</string>
     <string name="no_data">Нет данных</string>
     <string name="empty_ops">Здесь пока пусто. Нажмите «Добавить», чтобы создать первую операцию.</string>
     <string name="no_comment">Без комментария</string>

@@ -19,7 +19,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/settings_title"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/m3_on_surface"
             android:textSize="26sp"
             android:textStyle="bold" />
 
@@ -39,7 +39,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/appearance"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/m3_on_surface_variant"
                 android:textSize="13sp" />
 
             <LinearLayout
@@ -55,14 +55,14 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/theme_system"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="15sp" />
 
                 <TextView
                     android:id="@+id/theme_system_mark"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/accent"
+                    android:textColor="?attr/m3_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -80,20 +80,20 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/theme_light"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="15sp" />
 
                 <TextView
                     android:id="@+id/theme_light_mark"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/accent"
+                    android:textColor="?attr/m3_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/theme_dark"
+                android:id="@+id/theme_indigo"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:background="@drawable/bg_ripple"
@@ -105,16 +105,83 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/theme_dark"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="15sp" />
 
                 <TextView
-                    android:id="@+id/theme_dark_mark"
+                    android:id="@+id/theme_indigo_mark"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/accent"
+                    android:textColor="?attr/m3_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/theme_emerald"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_ripple"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/theme_emerald"
+                    android:textColor="?attr/m3_on_surface"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/theme_emerald_mark"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/emerald_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
+                android:background="?attr/m3_outline" />
+
+            <LinearLayout
+                android:id="@+id/dynamic_row"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/theme_dynamic"
+                        android:textColor="?attr/m3_on_surface"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/dynamic_hint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/theme_dynamic_hint"
+                        android:textColor="?attr/m3_on_surface_variant"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <Switch
+                    android:id="@+id/dynamic_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
             </LinearLayout>
         </LinearLayout>
 
@@ -131,7 +198,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/sync_section"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/m3_on_surface"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -148,7 +215,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/webdav"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -158,7 +225,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
                     android:text="@string/webdav_not_set"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/m3_on_surface_variant"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -173,7 +240,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/autosync"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="15sp" />
 
                 <Switch
@@ -195,7 +262,7 @@
                     android:background="@drawable/bg_save"
                     android:gravity="center"
                     android:text="@string/upload_cloud"
-                    android:textColor="@color/on_accent"
+                    android:textColor="?attr/m3_on_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -208,7 +275,7 @@
                     android:background="@drawable/bg_row"
                     android:gravity="center"
                     android:text="@string/download_cloud"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -218,7 +285,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/m3_on_surface_variant"
                 android:textSize="12sp"
                 android:visibility="gone" />
 
@@ -227,7 +294,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:text="@string/gdrive"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/m3_on_surface_variant"
                 android:textSize="13sp" />
 
             <LinearLayout
@@ -244,7 +311,7 @@
                     android:background="@drawable/bg_row"
                     android:gravity="center"
                     android:text="@string/drive_export"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -257,7 +324,7 @@
                     android:background="@drawable/bg_row"
                     android:gravity="center"
                     android:text="@string/drive_import"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -267,7 +334,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/drive_hint"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/m3_on_surface_variant"
                 android:textSize="11sp" />
         </LinearLayout>
 
@@ -284,7 +351,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/db_section"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/m3_on_surface"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -300,7 +367,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/db_path_label"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/m3_on_surface_variant"
                     android:textSize="13sp" />
 
                 <TextView
@@ -311,7 +378,7 @@
                     android:ellipsize="middle"
                     android:gravity="end"
                     android:maxLines="1"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -327,7 +394,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/db_size_label"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/m3_on_surface_variant"
                     android:textSize="13sp" />
 
                 <TextView
@@ -336,7 +403,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1.4"
                     android:gravity="end"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -353,7 +420,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/db_count_label"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/m3_on_surface_variant"
                     android:textSize="13sp" />
 
                 <TextView
@@ -362,7 +429,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1.4"
                     android:gravity="end"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -373,7 +440,7 @@
                 android:background="@drawable/bg_save"
                 android:gravity="center"
                 android:text="@string/db_backup"
-                android:textColor="@color/on_accent"
+                android:textColor="?attr/m3_on_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -391,7 +458,7 @@
                     android:background="@drawable/bg_row"
                     android:gravity="center"
                     android:text="@string/db_restore"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -404,7 +471,7 @@
                     android:background="@drawable/bg_row"
                     android:gravity="center"
                     android:text="@string/db_clear"
-                    android:textColor="@color/expense"
+                    android:textColor="?attr/fin_expense"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -426,7 +493,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/info_section"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/m3_on_surface"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -442,14 +509,14 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/info_version"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/m3_on_surface_variant"
                     android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/info_version"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -465,14 +532,14 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/info_db_version"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/m3_on_surface_variant"
                     android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/info_db_version"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/m3_on_surface"
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -489,7 +556,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/info_about"
-                    android:textColor="@color/accent"
+                    android:textColor="?attr/m3_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>

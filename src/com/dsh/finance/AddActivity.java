@@ -6,7 +6,9 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.GridLayout;
 import android.widget.TextView;
@@ -56,15 +58,19 @@ public class AddActivity extends Activity {
 
         setType(false);
         renderDate();
-        amount.requestFocus();
+        // клавиатура не открывается сама: поле суммы без фокуса и без курсора
+        amount.clearFocus();
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
+        findViewById(R.id.cancel).setOnClickListener(v -> finish());
+        ((SwipeScrollView) findViewById(R.id.add_scroll)).setSwipeListener(left -> setType(left));
     }
 
     private void setType(boolean incomeType) {
         income = incomeType;
         tabIncome.setSelected(incomeType);
         tabExpense.setSelected(!incomeType);
-        tabIncome.setTextColor(getColor(incomeType ? R.color.income : R.color.text_secondary));
-        tabExpense.setTextColor(getColor(incomeType ? R.color.text_secondary : R.color.expense));
+        tabIncome.setTextColor(ThemeX.color(this, incomeType ? R.attr.fin_income : R.attr.m3_on_surface_variant, 0xFF17B26A));
+        tabExpense.setTextColor(ThemeX.color(this, incomeType ? R.attr.m3_on_surface_variant : R.attr.fin_expense, 0xFFF04438));
         buildCategories();
     }
 
@@ -84,7 +90,7 @@ public class AddActivity extends Activity {
             chip.setTypeface(Typeface.DEFAULT_BOLD);
             chip.setTag(c.name);
             chip.setBackgroundResource(income ? R.drawable.bg_chip_income : R.drawable.bg_chip_expense);
-            chip.setTextColor(getColor(R.color.text_primary));
+            chip.setTextColor(ThemeX.color(this, R.attr.m3_on_surface, 0xFF14161C));
             chip.setSelected(false);
 
             GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
@@ -104,7 +110,7 @@ public class AddActivity extends Activity {
             TextView chip = (TextView) grid.getChildAt(i);
             boolean on = name.equals(chip.getTag());
             chip.setSelected(on);
-            chip.setTextColor(getColor(on ? R.color.on_accent : R.color.text_primary));
+            chip.setTextColor(ThemeX.color(this, on ? R.attr.m3_on_primary : R.attr.m3_on_surface, 0xFF14161C));
         }
     }
 

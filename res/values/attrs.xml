@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Цветовые роли M3, но не атрибуты Material Components, а собственные:
+      каждая тема-пресет (Theme.Finance.Indigo / Emerald / Dynamic) переопределяет их,
+      поэтому вся разметка и drawable ссылаются на ?attr/... и меняют палитру без дублей.
+    -->
+
+    <!-- Акцент -->
+    <attr name="m3_primary" format="color" />
+    <attr name="m3_on_primary" format="color" />
+    <attr name="m3_primary_container" format="color" />
+    <attr name="m3_on_primary_container" format="color" />
+    <attr name="m3_primary_pressed" format="color" />
+
+    <!-- Вторичный/третичный акцент -->
+    <attr name="m3_secondary" format="color" />
+    <attr name="m3_on_secondary" format="color" />
+    <attr name="m3_secondary_container" format="color" />
+    <attr name="m3_tertiary" format="color" />
+
+    <!-- Поверхности -->
+    <attr name="m3_surface" format="color" />
+    <attr name="m3_surface_container" format="color" />
+    <attr name="m3_surface_container_high" format="color" />
+    <attr name="m3_on_surface" format="color" />
+    <attr name="m3_on_surface_variant" format="color" />
+    <attr name="m3_outline" format="color" />
+    <attr name="m3_outline_variant" format="color" />
+    <attr name="m3_scrim" format="color" />
+    <attr name="m3_state_layer" format="color" />
+
+    <!-- Семантика финансов -->
+    <attr name="fin_income" format="color" />
+    <attr name="fin_income_container" format="color" />
+    <attr name="fin_expense" format="color" />
+    <attr name="fin_expense_container" format="color" />
+
+    <!-- Градиент карточки баланса -->
+    <attr name="fin_balance_start" format="color" />
+    <attr name="fin_balance_end" format="color" />
+
+    <!-- Прочее -->
+    <attr name="fin_chart_track" format="color" />
+    <attr name="fin_nav_bg" format="color" />
+    <attr name="fin_row_pressed" format="color" />
+    <attr name="m3_seg_track" format="color" />
+    <attr name="m3_seg_selected" format="color" />
+</resources>
