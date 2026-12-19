@@ -54,21 +54,12 @@ public final class StatsScreen {
         avgDay = root.findViewById(R.id.avg_day);
 
         ((SwipeScrollView) root.findViewById(R.id.stats_scroll)).setSwipeListener(left -> {
-            boolean month = !left;
-            if (month != monthOnly) {
-                monthOnly = month;
-                reload();
-            }
+            // Свайп влево — следующий период («Всё время»), вправо — предыдущий.
+            setPeriod(!left, left ? 1 : -1);
         });
 
-        periodMonth.setOnClickListener(v -> {
-            monthOnly = true;
-            reload();
-        });
-        periodAll.setOnClickListener(v -> {
-            monthOnly = false;
-            reload();
-        });
+        periodMonth.setOnClickListener(v -> setPeriod(true, -1));
+        periodAll.setOnClickListener(v -> setPeriod(false, 1));
         reload();
     }
 
@@ -154,6 +145,41 @@ public final class StatsScreen {
         }
 
         stylePeriod();
+    }
+
+    /**
+     * Сменить период. {@code direction} = 1 — следующий период (контент въезжает справа),
+     * -1 — предыдущий (слева). Если период уже выбран, показываем короткий отклик.
+     */
+    private void setPeriod(boolean month, int direction) {
+        if (month == monthOnly) {
+            nudge(direction);
+            return;
+        }
+        monthOnly = month;
+        reload();
+        float d = a.getResources().getDisplayMetrics().density;
+        content.animate().cancel();
+        content.setTranslationX(direction * 44 * d);
+        content.setAlpha(0.25f);
+        content.animate()
+                .translationX(0f)
+                .alpha(1f)
+                .setDuration(180)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator())
+                .start();
+    }
+
+    /** Жест/тап в уже выбранную сторону: контент чуть подаётся и возвращается. */
+    private void nudge(int direction) {
+        float d = a.getResources().getDisplayMetrics().density;
+        content.animate().cancel();
+        content.setTranslationX(0f);
+        content.animate()
+                .translationX(-direction * 12 * d)
+                .setDuration(90)
+                .withEndAction(() -> content.animate().translationX(0f).setDuration(110).start())
+                .start();
     }
 
     private void stylePeriod() {
