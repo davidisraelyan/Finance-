@@ -64,6 +64,8 @@ pm install -r /data/local/tmp/Finance.apk
 ```
 AndroidManifest.xml          манифест (версия, разрешения, тема)
 build.sh                     сборка и подпись APK
+AGENTS.md                    контекст и правила для новых чатов
+docs/                        подробный контекст, дизайн-система, бэкенд
 src/com/dsh/finance/
   MainActivity.java          вкладки, список операций, нижняя панель
   AddActivity.java           добавление операции
