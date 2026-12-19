@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#F4F5F9</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface2">#F7F8FC</color>
+    <color name="text_primary">#14161C</color>
+    <color name="text_secondary">#7C8394</color>
+    <color name="text_hint">#C3C8D6</color>
+    <color name="accent">#4C6FFF</color>
+    <color name="accent_pressed">#3A54D6</color>
+    <color name="accent_soft">#EDF0FF</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="income">#17B26A</color>
+    <color name="expense">#F04438</color>
+    <color name="stroke">#E6E9F2</color>
+    <color name="seg_bg">#ECEEF5</color>
+    <color name="seg_selected">#FFFFFF</color>
+    <color name="nav_bg">#FFFFFF</color>
+    <color name="row_pressed">#F0F3FA</color>
+    <color name="chart_track">#EEF1F7</color>
+    <color name="balance_start">#5B7CFF</color>
+    <color name="balance_end">#3A54D6</color>
+    <color name="ic_launcher_background">#4C6FFF</color>
+</resources>

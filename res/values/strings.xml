@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Финансы</string>
+    <string name="balance">Баланс</string>
+    <string name="income">Доходы</string>
+    <string name="expense">Расходы</string>
+    <string name="expenses_by_category">Расходы по категориям</string>
+    <string name="no_expenses">Пока нет расходов. Нажмите «Добавить», чтобы создать операцию.</string>
+    <string name="new_operation">Новая операция</string>
+    <string name="amount">Сумма</string>
+    <string name="category">Категория</string>
+    <string name="date">Дата</string>
+    <string name="comment">Комментарий</string>
+    <string name="comment_hint">Необязательно</string>
+    <string name="save">Сохранить</string>
+    <string name="add">Добавить операцию</string>
+    <string name="delete_title">Удалить операцию?</string>
+    <string name="delete">Удалить</string>
+    <string name="cancel">Отмена</string>
+    <string name="err_amount">Введите сумму больше нуля</string>
+    <string name="err_category">Выберите категорию</string>
+    <string name="amount_hint">0</string>
+    <string name="back">Назад</string>
+    <string name="chart_center_label">Расходы</string>
+
+    <!-- Нижняя навигация -->
+    <string name="tab_ops">Операции</string>
+    <string name="tab_stats">Аналитика</string>
+    <string name="tab_add">Добавить</string>
+    <string name="tab_settings">Настройки</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Настройки</string>
+    <string name="appearance">Внешний вид</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая тема</string>
+    <string name="theme_dark">Тёмная тема</string>
+    <string name="sync_section">Синхронизация</string>
+    <string name="webdav">WebDAV-сервер</string>
+    <string name="webdav_not_set">Не настроен — нажмите, чтобы указать адрес и логин</string>
+    <string name="webdav_set">Настроен</string>
+    <string name="autosync">Автосинхронизация при запуске</string>
+    <string name="upload_cloud">Выгрузить в облако</string>
+    <string name="download_cloud">Скачать из облака</string>
+    <string name="gdrive">Google Drive</string>
+    <string name="drive_export">Экспорт в Google Drive</string>
+    <string name="drive_import">Импорт из Google Drive</string>
+    <string name="drive_hint">Файл создаётся системным выбором: укажите Google Drive как место сохранения или выберите файл оттуда.</string>
+    <string name="db_section">База данных на устройстве</string>
+    <string name="db_path_label">Файл</string>
+    <string name="db_size_label">Размер</string>
+    <string name="db_count_label">Операций</string>
+    <string name="db_backup">Сохранить копию БД</string>
+    <string name="db_restore">Восстановить из файла</string>
+    <string name="db_clear">Очистить базу</string>
+    <string name="info_section">Информация</string>
+    <string name="info_version">Версия приложения</string>
+    <string name="info_db_version">Версия схемы БД</string>
+    <string name="info_about">О приложении</string>
+    <string name="about_text">«Финансы» — учёт доходов и расходов. Данные хранятся локально в SQLite на устройстве, синхронизация WebDAV/Google Drive выполняется только по вашей команде. Приложение не содержит аналитики и не передаёт данные третьим лицам.</string>
+    <string name="period_month">Этот месяц</string>
+    <string name="period_all">Всё время</string>
+    <string name="breakdown">Подробно по категориям</string>
+    <string name="webdav_url">Адрес сервера</string>
+    <string name="webdav_url_hint">https://cloud.example.com/remote.php/dav/files/user</string>
+    <string name="webdav_login">Логин</string>
+    <string name="webdav_password">Пароль</string>
+    <string name="webdav_folder">Папка (необязательно)</string>
+    <string name="webdav_folder_hint">finance</string>
+    <string name="webdav_test">Проверить подключение</string>
+    <string name="ok">ОК</string>
+    <string name="close">Закрыть</string>
+    <string name="confirm_clear">Удалить все операции? Действие необратимо (копию можно сохранить заранее).</string>
+    <string name="choose_action">Что сделать с текущими данными?</string>
+    <string name="replace">Заменить</string>
+    <string name="merge">Добавить к текущим</string>
+    <string name="done">Готово</string>
+    <string name="ops_count">Операций: %d</string>
+    <string name="no_data">Нет данных</string>
+    <string name="empty_ops">Здесь пока пусто. Нажмите «Добавить», чтобы создать первую операцию.</string>
+    <string name="no_comment">Без комментария</string>
+    <string name="test_ok">Подключение успешно</string>
+    <string name="upload_ok">Данные выгружены в облако</string>
+    <string name="download_ok">Данные получены из облака</string>
+    <string name="need_webdav">Сначала настройте WebDAV-сервер</string>
+    <string name="working">Выполняется…</string>
+</resources>

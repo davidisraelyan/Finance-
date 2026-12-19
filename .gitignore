@@ -1,0 +1,25 @@
+# Артефакты сборки
+/build/
+*.apk
+*.idsig
+*.ap_
+*.dex
+
+# Ключи и подписи — не публиковать
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# Личные скриншоты (содержат суммы)
+shot_*.png
+docs/screenshots/
+
+# Служебный мусор
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+.idea/
+.vscode/
